@@ -13,13 +13,13 @@ export default function About() {
           <LabelRow label="ABOUT">
             {/* 문구는 src/data/profile.ts 의 about 에서 바꾼다 */}
             <div className="flex max-w-[56ch] flex-col gap-5">
-              <h2 className="text-lead leading-[1.45] font-light tracking-heading text-pretty">
+              <h2 className="text-base leading-[1.8] font-normal text-ink-muted break-keep text-pretty">
                 {about.heading}
               </h2>
               {about.body.map((p) => (
                 <p
                   key={p}
-                  className="text-base leading-[1.8] text-ink-muted text-pretty"
+                  className="text-base leading-[1.8] text-ink-muted break-keep text-pretty"
                 >
                   {p}
                 </p>
