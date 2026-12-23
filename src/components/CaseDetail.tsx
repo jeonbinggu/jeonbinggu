@@ -8,11 +8,10 @@ import Troubles, { type Trouble } from "./Troubles";
 
 // 상세 페이지 두 곳(Finders · 오메추)이 데이터만 바꿔 쓰는 본문
 export type CaseProject = {
-  no: string;
   title: string;
   lead: string;
   stack: string[];
-  links: { label: string; href: string; primary?: boolean }[];
+  links: { label: string; href: string }[];
   facts: { label: string; value: string }[];
   shots: { label: string; src?: string }[];
   overview: string;
@@ -23,15 +22,14 @@ export type CaseProject = {
 export default function CaseDetail({
   project,
   troubles,
-  troublesHeading,
   next,
 }: {
   project: CaseProject;
   troubles: Trouble[];
-  troublesHeading: string;
-  next: { href: string; title: string };
+  // 마지막 프로젝트는 넘기지 않는다 — NEXT 가 렌더되지 않는다
+  next?: { href: string; title: string };
 }) {
-  const { no, title, lead, stack, links, facts, shots, overview, scope } =
+  const { title, lead, stack, links, facts, shots, overview, scope } =
     project;
 
   return (
@@ -45,11 +43,11 @@ export default function CaseDetail({
         >
           <nav className="flex items-center gap-2.5 font-mono text-xs tracking-[0.06em] text-ink-subtle">
             <Link href="/#work" className="text-accent hover:opacity-70">
-              SELECTED WORK
+              PROJECTS
             </Link>
             <span>/</span>
             <span>
-              {no} {title.toUpperCase()}
+              {title.toUpperCase()}
             </span>
           </nav>
 
@@ -76,17 +74,13 @@ export default function CaseDetail({
             {/* links 가 비어 있으면 통째로 렌더되지 않는다 */}
             {links.length > 0 && (
               <div className="flex shrink-0 flex-col gap-2.5">
-                {links.map(({ label, href, primary }) => (
+                {links.map(({ label, href }) => (
                   <a
                     key={label}
                     href={href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className={
-                      primary
-                        ? "rounded-full bg-ink px-[22px] py-3 text-center text-sm text-surface transition-colors hover:bg-accent"
-                        : "hairline-pill rounded-full px-[22px] py-3 text-center text-sm text-ink transition-colors hover:border-accent hover:text-accent"
-                    }
+                    className="hairline-pill rounded-full px-[22px] py-3 text-center text-sm text-ink transition-colors hover:border-accent hover:text-accent"
                   >
                     {label} ↗
                   </a>
@@ -179,52 +173,59 @@ export default function CaseDetail({
         </section>
 
         <section className="mx-auto max-w-page px-6 pb-section md:px-gutter">
-          <Troubles items={troubles} heading={troublesHeading} />
+          <Troubles items={troubles} />
         </section>
 
-        <section className="bg-accent-wash py-section">
-          <div className="mx-auto max-w-page px-6 md:px-gutter">
-            <ScrollReveal>
-              <LabelRow label="TAKEAWAYS">
-                <ul className="flex flex-col gap-[18px]">
-                  {project.takeaways.map(({ no: n, body }) => (
-                    <li
-                      key={n}
-                      className="grid gap-3 border-b border-accent/30 pb-[18px] md:grid-cols-[28px_1fr] md:gap-[18px]"
-                    >
-                      <span className="font-mono text-sm text-accent">
-                        {n}
-                      </span>
-                      <p className="max-w-[58ch] text-lg leading-[1.68] font-light tracking-[-0.01em] text-pretty">
-                        {body}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </LabelRow>
-            </ScrollReveal>
-          </div>
+        {/* 다른 섹션과 같은 배경 — 따로 깔던 wash 를 뺐다 */}
+        <section className="mx-auto max-w-page px-6 pb-section md:px-gutter">
+          <ScrollReveal>
+            <LabelRow label="TAKEAWAYS">
+              <ul className="flex flex-col gap-[18px]">
+                {project.takeaways.map(({ no: n, body }) => (
+                  <li
+                    key={n}
+                    className="grid gap-3 border-b border-accent/30 pb-[18px] md:grid-cols-[28px_1fr] md:gap-[18px]"
+                  >
+                    <span className="font-mono text-sm text-accent">
+                      {n}
+                    </span>
+                    <p className="max-w-[58ch] text-lg leading-[1.68] font-light tracking-[-0.01em] text-pretty">
+                      {body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </LabelRow>
+          </ScrollReveal>
         </section>
 
-        <section className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-6 px-6 py-10 md:px-gutter">
+        {/* 좌우가 같은 형태 — 라벨 위, 큰 글씨 아래 */}
+        <section className="mx-auto flex max-w-page flex-wrap items-end justify-between gap-6 px-6 py-10 md:px-gutter">
           <Link
             href="/#work"
-            className="text-sm text-accent transition-opacity hover:opacity-70"
-          >
-            ← 프로젝트 목록
-          </Link>
-
-          <Link
-            href={next.href}
-            className="flex flex-col items-end gap-1.5 transition-opacity hover:opacity-70"
+            className="flex flex-col items-start gap-1.5 transition-opacity hover:opacity-70"
           >
             <span className="font-mono text-xs tracking-[0.08em] text-ink-subtle">
-              NEXT
+              PREVIOUS
             </span>
             <span className="text-2xl font-light tracking-display">
-              {next.title} →
+              ← 전체 프로젝트
             </span>
           </Link>
+
+          {next && (
+            <Link
+              href={next.href}
+              className="flex flex-col items-end gap-1.5 transition-opacity hover:opacity-70"
+            >
+              <span className="font-mono text-xs tracking-[0.08em] text-ink-subtle">
+                NEXT
+              </span>
+              <span className="text-2xl font-light tracking-display">
+                {next.title} →
+              </span>
+            </Link>
+          )}
         </section>
       </main>
 

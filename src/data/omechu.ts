@@ -5,7 +5,6 @@
 // 정확히 쓸 것" 으로 표시돼 있어, 확인된 증상·원인까지만 싣고 해결 방식은 넣지 않았다.
 
 export const omechu = {
-  no: "02",
   title: "오메추",
   lead: "사용자의 상태와 취향을 받아 메뉴와 근처 맛집을 추천하는 서비스. 메인페이지와 추천 플로우 전체를 맡았고, 페이지 폴더에 뭉쳐 있던 코드를 9개월에 걸쳐 FSD 구조로 옮겼습니다.",
   stack: [
@@ -21,10 +20,9 @@ export const omechu = {
     {
       label: "레포지토리",
       href: "https://github.com/Team-Omechu/omechu-v2",
-      primary: true,
     },
     { label: "서비스 보기", href: "https://omechu.log8.kr" },
-  ] as { label: string; href: string; primary?: boolean }[],
+  ],
   facts: [
     { label: "PERIOD", value: "2025.07 — 2026.03" },
     { label: "TEAM", value: "4인 · UMC 8th" },
@@ -46,7 +44,7 @@ export const omechu = {
     {
       no: "02",
       title: "위치 기반 맛집",
-      desc: "Geolocation 으로 위치를 받아 근처 가게를 찾는 화면과 권한 거부 경로를 처리했습니다.",
+      desc: "Geolocation 으로 위치를 받아 근처 가게를 찾는 화면을 만들고, 위치 권한 거부를 원인별로 나눠 처리했습니다.",
     },
     {
       no: "03",

@@ -3,9 +3,10 @@ import ThemeToggle from "./ThemeToggle";
 import { githubUrl } from "@/data/profile";
 
 const navLinks = [
-  { hash: "#about", label: "소개" },
-  { hash: "#work", label: "프로젝트" },
-  { hash: "#contact", label: "연락처" },
+  { hash: "#about", label: "About" },
+  { hash: "#work", label: "Projects" },
+  { hash: "#skills", label: "Skills" },
+  { hash: "#contact", label: "Contact" },
 ];
 
 // 상세 페이지에서는 랜딩으로 돌아가야 하므로 "/" 를 붙인 Link.
@@ -42,12 +43,7 @@ export default function Header({ home = false }: { home?: boolean }) {
           hash="#top"
           className="flex min-h-10 items-center gap-2.5 text-sm whitespace-nowrap text-ink"
         >
-          <span className="size-[9px] shrink-0 rounded-full bg-accent" />
-          <span className="font-medium">전병국</span>
-          {/* 390px 에서는 이름 · GitHub · 토글만 남긴다. 부제까지 두면 두 줄로 꺾인다 */}
-          <span className="hidden font-mono text-ink-subtle md:inline">
-            Frontend Developer
-          </span>
+          <span className="text-lg font-semibold">Jeon Byeongguk</span>
         </NavAnchor>
 
         <nav className="flex items-center gap-3 text-sm text-ink-muted md:gap-[26px]">

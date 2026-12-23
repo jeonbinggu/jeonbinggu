@@ -22,7 +22,6 @@ export default async function FindersPage() {
         ],
       }}
       troubles={troubles}
-      troublesHeading="웹 계층 밖에서 생긴 문제들"
       next={{ href: "/work/omechu", title: "오메추" }}
     />
   );
