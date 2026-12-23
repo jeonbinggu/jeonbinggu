@@ -22,12 +22,10 @@ export type CaseProject = {
 export default function CaseDetail({
   project,
   troubles,
-  troublesHeading,
   next,
 }: {
   project: CaseProject;
   troubles: Trouble[];
-  troublesHeading: string;
   next: { href: string; title: string };
 }) {
   const { title, lead, stack, links, facts, shots, overview, scope } =
@@ -174,7 +172,7 @@ export default function CaseDetail({
         </section>
 
         <section className="mx-auto max-w-page px-6 pb-section md:px-gutter">
-          <Troubles items={troubles} heading={troublesHeading} />
+          <Troubles items={troubles} />
         </section>
 
         {/* 다른 섹션과 같은 배경 — 따로 깔던 wash 를 뺐다 */}
