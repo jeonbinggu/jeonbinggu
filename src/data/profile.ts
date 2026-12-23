@@ -24,27 +24,23 @@ export const skills = [
     items: ["React", "TypeScript", "TanStack Query", "Zustand", "Axios"],
   },
   { group: "앱", items: ["Capacitor", "Gradle", "Firebase"] },
-  { group: "테스트·배포", items: ["Vitest", "GitHub Actions"] },
+  { group: "테스트·배포", items: ["Vitest", "GitHub Actions", "Vercel"] },
 ];
 
-// result 에 커밋 수는 없다 — Work 가 GitHub API 값으로 앞에 붙인다
+// 커밋 수·기간·팀 규모는 상세 페이지에만 둔다
 export const cases = [
   {
     kicker: "Mobile · Web · 2025.12 —",
     title: "Finders",
     desc: "필름 카메라 현상소 예약·커뮤니티 서비스. 로그인·회원가입·마이페이지와 앱 출시, 푸시 알림을 담당했습니다.",
-    result: "Play Store · App Store · 운영 중",
     shotSrc: "/work/finders/landing.webp",
-    metric: "findersCommits" as const,
     href: "/work/finders",
   },
   {
     kicker: "Web App · 2025.07 — 2026.03",
     title: "오메추",
     desc: "무엇을 먹을지 정해주는 메뉴 추천 서비스. 메인·온보딩·추천 결과와 위치 기반 맛집 화면을 담당했습니다.",
-    result: "9개월 · 팀 4인",
     shotSrc: "/work/omechu/landing.webp",
-    metric: "omechuCommits" as const,
     href: "/work/omechu",
   },
 ];

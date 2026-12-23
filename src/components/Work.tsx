@@ -3,11 +3,8 @@ import Link from "next/link";
 import ScrollReveal from "./ScrollReveal";
 import SectionHead from "./SectionHead";
 import { cases } from "@/data/profile";
-import { commitLabel, getGithubData } from "@/lib/github";
 
-export default async function Work() {
-  const gh = await getGithubData();
-
+export default function Work() {
   return (
     <section
       id="work"
@@ -18,7 +15,7 @@ export default async function Work() {
       </ScrollReveal>
 
       <div className="mt-6 flex flex-col gap-4">
-        {cases.map(({ kicker, title, desc, result, shotSrc, metric, href }) => (
+        {cases.map(({ kicker, title, desc, shotSrc, href }) => (
           // 반투명 표면이라 페이드 중엔 색이 옅게 보인다. 여기는 이동만
           <ScrollReveal key={title} fade={false}>
             <article className="glass grid items-center gap-9 rounded-case p-7 md:grid-cols-[1fr_1.15fr]">
@@ -29,10 +26,6 @@ export default async function Work() {
                 </h3>
                 <p className="text-base leading-[1.7] text-ink-muted text-pretty">
                   {desc}
-                </p>
-                {/* 커밋 수·결과에 한글이 섞여 모노 대신 sans */}
-                <p className="text-sm text-accent">
-                  {commitLabel(gh[metric])} · {result}
                 </p>
                 {/* 내부 경로는 Link 여야 프리페치되고 전체 새로고침 없이 넘어간다 */}
                 <Link
