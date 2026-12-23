@@ -5,7 +5,7 @@
 // 전 브랜치 합계는 API 로 재현할 수 없어(브랜치를 전부 순회해야 한다) 택하지 않았다.
 //
 // 토큰 없이도 동작한다. GITHUB_TOKEN 이 있으면 레이트리밋만 넉넉해진다
-// (미인증 60회/시, search 는 10회/분 — revalidate 를 12시간으로 둔 이유).
+// (미인증 60회/시 — revalidate 를 12시간으로 둔 이유).
 
 const REVALIDATE = 60 * 60 * 12;
 
@@ -17,9 +17,6 @@ const LOGIN = "jeonbinggu";
 const FALLBACK = {
   findersCommits: { mine: 540, total: 1722 },
   omechuCommits: { mine: 365, total: 3024 },
-  mergedPrs: 102,
-  reviewedPrs: 148,
-  openedIssues: 73,
 };
 
 async function ghFetch<T>(path: string): Promise<T | null> {
@@ -56,26 +53,15 @@ async function repoCommits(repo: string, fallback: { mine: number; total: number
   return mine > 0 ? { mine, total } : fallback;
 }
 
-async function searchCount(query: string, fallback: number) {
-  const res = await ghFetch<{ total_count: number }>(
-    `search/issues?q=${encodeURIComponent(query)}&per_page=1`,
-  );
-  return typeof res?.total_count === "number" ? res.total_count : fallback;
-}
-
 export type GithubData = Awaited<ReturnType<typeof getGithubData>>;
 
 export async function getGithubData() {
-  const [findersCommits, omechuCommits, mergedPrs, reviewedPrs, openedIssues] =
-    await Promise.all([
-      repoCommits(FINDERS_REPO, FALLBACK.findersCommits),
-      repoCommits(OMECHU_REPO, FALLBACK.omechuCommits),
-      searchCount(`is:pr author:${LOGIN} is:merged`, FALLBACK.mergedPrs),
-      searchCount(`is:pr reviewed-by:${LOGIN}`, FALLBACK.reviewedPrs),
-      searchCount(`is:issue author:${LOGIN}`, FALLBACK.openedIssues),
-    ]);
+  const [findersCommits, omechuCommits] = await Promise.all([
+    repoCommits(FINDERS_REPO, FALLBACK.findersCommits),
+    repoCommits(OMECHU_REPO, FALLBACK.omechuCommits),
+  ]);
 
-  return { findersCommits, omechuCommits, mergedPrs, reviewedPrs, openedIssues };
+  return { findersCommits, omechuCommits };
 }
 
 const nf = new Intl.NumberFormat("ko-KR");
@@ -84,8 +70,4 @@ const nf = new Intl.NumberFormat("ko-KR");
 export function commitLabel({ mine, total }: { mine: number; total: number }) {
   const share = total > 0 ? Math.round((mine / total) * 100) : 0;
   return `커밋 ${nf.format(mine)}개 (${share}%)`;
-}
-
-export function formatCount(n: number) {
-  return nf.format(n);
 }

@@ -21,8 +21,6 @@ export default async function OmechuPage() {
         ],
       }}
       troubles={omechuTroubles}
-      troublesHeading="구조·상태·정책을 정리하며 만난 문제들"
-      next={{ href: "/work/finders", title: "Finders" }}
     />
   );
 }

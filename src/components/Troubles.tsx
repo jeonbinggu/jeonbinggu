@@ -10,13 +10,7 @@ export type Trouble = {
   code: string | null;
 };
 
-export default function Troubles({
-  items,
-  heading,
-}: {
-  items: Trouble[];
-  heading: string;
-}) {
+export default function Troubles({ items }: { items: Trouble[] }) {
   const [open, setOpen] = useState<number[]>([]);
   const baseId = useId();
   const anyOpen = open.length > 0;
@@ -29,14 +23,10 @@ export default function Troubles({
   return (
     <div className="flex flex-col gap-7">
       <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-3">
-        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-          <p className="font-mono text-xs tracking-[0.1em] text-accent">
-            TROUBLESHOOTING
-          </p>
-          <h2 className="text-section font-light tracking-heading text-balance">
-            {heading}
-          </h2>
-        </div>
+        {/* OVERVIEW · TAKEAWAYS 라벨과 같은 크기 */}
+        <h2 className="font-mono text-lg tracking-[0.1em] text-accent">
+          TROUBLESHOOTING
+        </h2>
 
         <button
           type="button"
