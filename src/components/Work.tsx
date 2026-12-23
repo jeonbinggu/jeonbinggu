@@ -30,7 +30,7 @@ export default function Work() {
                 {/* 내부 경로는 Link 여야 프리페치되고 전체 새로고침 없이 넘어간다 */}
                 <Link
                   href={href}
-                  className="mt-1 w-fit rounded-full border border-transparent bg-ink px-[18px] py-2.5 text-sm text-surface transition-colors hover:bg-accent dark:border-[var(--pill-border)] dark:bg-white/10 dark:text-ink dark:hover:bg-white/20"
+                  className="mt-1 w-fit hairline-pill rounded-full px-[22px] py-3 text-sm text-ink transition-colors hover:border-accent hover:text-accent"
                 >
                   상세 보기 →
                 </Link>

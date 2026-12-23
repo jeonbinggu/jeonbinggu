@@ -20,7 +20,7 @@ export default function Hero() {
             <a
               href={resume.href}
               download={resume.filename}
-              className="rounded-full bg-ink px-[22px] py-3 text-sm text-surface transition-colors hover:bg-accent border border-transparent dark:border-[var(--pill-border)] dark:bg-white/10 dark:text-ink dark:hover:bg-white/20"
+              className="hairline-pill rounded-full px-[22px] py-3 text-sm text-ink transition-colors hover:border-accent hover:text-accent"
             >
               이력서 다운로드
             </a>
@@ -33,15 +33,20 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="glass relative aspect-square h-[180px] w-auto justify-self-center overflow-hidden rounded-full bg-white md:h-[220px]">
-          <Image
-            src="/jeonbyeongguk.png"
-            alt="프론트엔드 개발자 전병국 프로필 사진"
-            fill
-            preload
-            sizes="180px"
-            className="object-contain"
-          />
+        {/* 세로 사진을 원 안에 통째로 넣어 목까지 보이게 한다. 흰 여백은 사진 요소에 칠한다 —
+            틀에 칠하면 원 가장자리에서 흰색이 비쳐 어두운 옷 둘레에 테두리처럼 남는다.
+            사진 아래를 4px 넘치게 둬 반올림으로 생기는 맨 아래 흰 줄이 원 밖으로 잘리게 한다 */}
+        <div className="relative aspect-square h-[180px] w-auto justify-self-center overflow-hidden rounded-full md:h-[220px]">
+          <div className="absolute inset-x-0 top-0 -bottom-1">
+            <Image
+              src="/jeonbyeongguk.png"
+              alt="프론트엔드 개발자 전병국 프로필 사진"
+              fill
+              preload
+              sizes="180px"
+              className="bg-white object-contain object-bottom"
+            />
+          </div>
         </div>
       </div>
     </section>
