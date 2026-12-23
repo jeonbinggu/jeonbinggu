@@ -34,9 +34,12 @@ export default function About() {
 
 export function Skills() {
   return (
-    <section className="mx-auto max-w-page px-6 pb-section md:px-gutter">
+    <section
+      id="skills"
+      className="mx-auto max-w-page px-6 pb-section md:px-gutter"
+    >
       <ScrollReveal className="flex flex-col gap-7">
-        <SectionHead>EXPERTISE</SectionHead>
+        <SectionHead>SKILLS</SectionHead>
 
         <dl className="flex flex-col gap-5">
           {skills.map(({ group, items }) => (

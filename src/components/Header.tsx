@@ -5,6 +5,7 @@ import { githubUrl } from "@/data/profile";
 const navLinks = [
   { hash: "#about", label: "About" },
   { hash: "#work", label: "Projects" },
+  { hash: "#skills", label: "Skills" },
   { hash: "#contact", label: "Contact" },
 ];
 

@@ -20,11 +20,11 @@ export const about = {
 
 export const skills = [
   {
-    group: "프론트엔드",
+    group: "Frontend",
     items: ["React", "TypeScript", "TanStack Query", "Zustand", "Axios"],
   },
-  { group: "앱", items: ["Capacitor", "Gradle", "Firebase"] },
-  { group: "테스트·배포", items: ["Vitest", "GitHub Actions", "Vercel"] },
+  { group: "App", items: ["Capacitor", "Gradle", "Firebase"] },
+  { group: "Test & Deploy", items: ["Vitest", "GitHub Actions", "Vercel"] },
 ];
 
 // 커밋 수·기간·팀 규모는 상세 페이지에만 둔다
