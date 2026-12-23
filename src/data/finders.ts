@@ -12,7 +12,6 @@ export const finders = {
     "TanStack Query",
     "Zustand",
     "Tailwind CSS",
-    "Sentry",
   ],
   // 비어 있으면 버튼 영역이 통째로 렌더되지 않는다. Play Store 링크는 아직 없음
   links: [

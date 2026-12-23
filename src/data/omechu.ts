@@ -46,7 +46,7 @@ export const omechu = {
     {
       no: "02",
       title: "위치 기반 맛집",
-      desc: "Geolocation 으로 위치를 받아 근처 가게를 찾는 화면과 권한 거부 경로를 처리했습니다.",
+      desc: "Geolocation 으로 위치를 받아 근처 가게를 찾는 화면을 만들고, 위치 권한 거부를 원인별로 나눠 처리했습니다.",
     },
     {
       no: "03",

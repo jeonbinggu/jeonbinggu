@@ -3,8 +3,8 @@ import ThemeToggle from "./ThemeToggle";
 import { githubUrl } from "@/data/profile";
 
 const navLinks = [
-  { hash: "#about", label: "소개" },
   { hash: "#work", label: "프로젝트" },
+  { hash: "#about", label: "소개" },
   { hash: "#contact", label: "연락처" },
 ];
 

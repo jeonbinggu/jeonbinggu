@@ -1,7 +1,7 @@
-import { contactCards, email, socials } from "@/data/profile";
+import { contacts } from "@/data/profile";
 
-// CONTACT 섹션을 푸터에 합쳤다. 연락 CTA 가 배너 · 카드 · 푸터 세 곳에 흩어져 있던 것을
-// 한 곳으로 모은다. 헤더의 #contact 와 스크롤 스파이가 이 푸터를 가리킨다.
+// CONTACT 섹션을 푸터에 합쳤다. 헤더의 #contact 와 스크롤 스파이가 이 푸터를 가리킨다.
+// 링크(이메일·이력서·GitHub·LinkedIn)는 여기 한 번만 나온다.
 // 구분선은 hairline 이 푸터 배경에 묻혀서 ink 알파로 잡는다 (양 테마 모두 보임)
 export default function Footer() {
   return (
@@ -13,54 +13,30 @@ export default function Footer() {
           함께 만들 제품이 있다면.
         </h2>
 
-        <a
-          href={`mailto:${email}`}
-          className="-my-1.5 w-fit py-1.5 font-mono text-xl text-accent transition-opacity hover:opacity-70"
-        >
-          {email}
-        </a>
-
-        <ul className="mt-2 grid gap-x-8 gap-y-5 md:grid-cols-3">
-          {contactCards.map(({ title, desc, cta, href }) => (
+        <ul className="mt-2 flex flex-col">
+          {contacts.map(({ label, text, href, download }) => (
             <li
-              key={title}
-              className="flex flex-col gap-1.5 border-t border-ink/10 pt-4"
+              key={label}
+              className="grid gap-1 border-t border-ink/10 py-3.5 sm:grid-cols-[140px_1fr] sm:gap-6"
             >
-              <h3 className="text-base font-medium">{title}</h3>
-              <p className="text-sm leading-[1.7] text-ink-muted text-pretty">
-                {desc}
-              </p>
+              <span className="text-sm text-ink-muted">{label}</span>
               <a
                 href={href}
+                {...(download ? { download } : {})}
                 {...(href.startsWith("http")
                   ? { target: "_blank", rel: "noreferrer noopener" }
                   : {})}
-                className="-my-2.5 mt-1 w-fit py-2.5 text-sm text-accent transition-opacity hover:opacity-70"
+                className="w-fit break-all text-base text-accent transition-opacity hover:opacity-70"
               >
-                {cta} →
+                {text}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-[22px] text-xs text-ink-muted">
-          <p>© {new Date().getFullYear()} 전병국 · Seoul, KR</p>
-          <ul className="flex gap-[18px] font-mono">
-            {socials.map(({ label, href }) => (
-              <li key={label}>
-                {/* 16px 글자에 탭 타깃 40px. 음수 마진으로 줄 높이는 그대로 */}
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="-my-3 inline-block py-3 transition-colors hover:text-accent"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <p className="mt-10 border-t border-ink/10 pt-[22px] text-xs text-ink-muted">
+          © {new Date().getFullYear()} 전병국 · Seoul, KR
+        </p>
       </div>
     </footer>
   );

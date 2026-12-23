@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 
 const SITE_URL = "https://jeonbinggu.vercel.app";
 const DESCRIPTION =
-  "React 단일 코드베이스를 Capacitor로 패키징해 웹과 Android·iOS에 출시하고 운영하는 프론트엔드 개발자 전병국의 포트폴리오.";
+  "웹과 앱을 만들고, 출시한 뒤에도 고쳐 나가는 프론트엔드 개발자 전병국의 포트폴리오.";
 
 // 탭과 공유 링크에 이름이 나오도록. 상세 페이지는 template 으로 "Finders — 전병국" 이 된다
 export const metadata: Metadata = {
