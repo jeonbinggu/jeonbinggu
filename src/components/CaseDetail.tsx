@@ -182,28 +182,27 @@ export default function CaseDetail({
           <Troubles items={troubles} heading={troublesHeading} />
         </section>
 
-        <section className="bg-accent-wash py-section">
-          <div className="mx-auto max-w-page px-6 md:px-gutter">
-            <ScrollReveal>
-              <LabelRow label="TAKEAWAYS">
-                <ul className="flex flex-col gap-[18px]">
-                  {project.takeaways.map(({ no: n, body }) => (
-                    <li
-                      key={n}
-                      className="grid gap-3 border-b border-accent/30 pb-[18px] md:grid-cols-[28px_1fr] md:gap-[18px]"
-                    >
-                      <span className="font-mono text-sm text-accent">
-                        {n}
-                      </span>
-                      <p className="max-w-[58ch] text-lg leading-[1.68] font-light tracking-[-0.01em] text-pretty">
-                        {body}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </LabelRow>
-            </ScrollReveal>
-          </div>
+        {/* 다른 섹션과 같은 배경 — 따로 깔던 wash 를 뺐다 */}
+        <section className="mx-auto max-w-page px-6 pb-section md:px-gutter">
+          <ScrollReveal>
+            <LabelRow label="TAKEAWAYS">
+              <ul className="flex flex-col gap-[18px]">
+                {project.takeaways.map(({ no: n, body }) => (
+                  <li
+                    key={n}
+                    className="grid gap-3 border-b border-accent/30 pb-[18px] md:grid-cols-[28px_1fr] md:gap-[18px]"
+                  >
+                    <span className="font-mono text-sm text-accent">
+                      {n}
+                    </span>
+                    <p className="max-w-[58ch] text-lg leading-[1.68] font-light tracking-[-0.01em] text-pretty">
+                      {body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </LabelRow>
+          </ScrollReveal>
         </section>
 
         <section className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-6 px-6 py-10 md:px-gutter">
