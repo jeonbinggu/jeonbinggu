@@ -11,7 +11,7 @@ export default function Work() {
       className="mx-auto max-w-page px-6 pb-section md:px-gutter"
     >
       <ScrollReveal>
-        <SectionHead>SELECTED WORK</SectionHead>
+        <SectionHead>PROJECTS</SectionHead>
       </ScrollReveal>
 
       <div className="mt-6 flex flex-col gap-4">

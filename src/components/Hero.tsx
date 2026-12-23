@@ -33,14 +33,14 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="glass relative aspect-[712/900] h-[180px] w-auto justify-self-center overflow-hidden rounded-[24px] md:h-[220px]">
+        <div className="glass relative aspect-square h-[180px] w-auto justify-self-center overflow-hidden rounded-full md:h-[220px]">
           <Image
             src="/jeonbyeongguk.png"
             alt="프론트엔드 개발자 전병국 프로필 사진"
             fill
             preload
             sizes="180px"
-            className="object-cover"
+            className="object-cover object-top"
           />
         </div>
       </div>

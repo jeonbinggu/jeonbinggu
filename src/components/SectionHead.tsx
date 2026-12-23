@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 // 시안이 섹션 머리를 두 가지로만 쓴다.
-// 1) 영문 라벨 자체가 제목인 형태 — EXPERTISE / SELECTED WORK
+// 1) 영문 라벨 자체가 제목인 형태 — EXPERTISE / PROJECTS
 export default function SectionHead({ children }: { children: ReactNode }) {
   return <h2 className="font-mono text-lg tracking-[0.1em] text-accent">{children}</h2>;
 }

@@ -45,7 +45,7 @@ export default function CaseDetail({
         >
           <nav className="flex items-center gap-2.5 font-mono text-xs tracking-[0.06em] text-ink-subtle">
             <Link href="/#work" className="text-accent hover:opacity-70">
-              SELECTED WORK
+              PROJECTS
             </Link>
             <span>/</span>
             <span>
