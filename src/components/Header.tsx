@@ -43,10 +43,6 @@ export default function Header({ home = false }: { home?: boolean }) {
           className="flex min-h-10 items-center gap-2.5 text-sm whitespace-nowrap text-ink"
         >
           <span className="text-lg font-semibold">Jeon Byeongguk</span>
-          {/* 390px 에서는 이름 · GitHub · 토글만 남긴다. 부제까지 두면 두 줄로 꺾인다 */}
-          <span className="hidden font-mono text-ink-subtle md:inline">
-            Frontend Developer
-          </span>
         </NavAnchor>
 
         <nav className="flex items-center gap-3 text-sm text-ink-muted md:gap-[26px]">
