@@ -8,7 +8,6 @@ import Troubles, { type Trouble } from "./Troubles";
 
 // 상세 페이지 두 곳(Finders · 오메추)이 데이터만 바꿔 쓰는 본문
 export type CaseProject = {
-  no: string;
   title: string;
   lead: string;
   stack: string[];
@@ -31,7 +30,7 @@ export default function CaseDetail({
   troublesHeading: string;
   next: { href: string; title: string };
 }) {
-  const { no, title, lead, stack, links, facts, shots, overview, scope } =
+  const { title, lead, stack, links, facts, shots, overview, scope } =
     project;
 
   return (
@@ -49,7 +48,7 @@ export default function CaseDetail({
             </Link>
             <span>/</span>
             <span>
-              {no} {title.toUpperCase()}
+              {title.toUpperCase()}
             </span>
           </nav>
 
@@ -205,12 +204,18 @@ export default function CaseDetail({
           </ScrollReveal>
         </section>
 
-        <section className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-6 px-6 py-10 md:px-gutter">
+        {/* 좌우가 같은 형태 — 라벨 위, 큰 글씨 아래 */}
+        <section className="mx-auto flex max-w-page flex-wrap items-end justify-between gap-6 px-6 py-10 md:px-gutter">
           <Link
             href="/#work"
-            className="text-sm text-accent transition-opacity hover:opacity-70"
+            className="flex flex-col items-start gap-1.5 transition-opacity hover:opacity-70"
           >
-            ← 프로젝트 목록
+            <span className="font-mono text-xs tracking-[0.08em] text-ink-subtle">
+              PREVIOUS
+            </span>
+            <span className="text-2xl font-light tracking-display">
+              ← 전체 프로젝트
+            </span>
           </Link>
 
           <Link

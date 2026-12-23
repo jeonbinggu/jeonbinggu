@@ -1,7 +1,6 @@
 // /work/finders 상세 페이지 콘텐츠. 시안(Finders 프로젝트 상세.dc.html)의 renderVals 를 옮겼다
 
 export const finders = {
-  no: "01",
   title: "Finders",
   lead: "필름 카메라 현상소 예약·커뮤니티 서비스. 하나의 React 코드베이스를 Capacitor로 패키징해 웹과 Android·iOS 양대 스토어에 출시하고 운영하고 있습니다.",
   stack: [
