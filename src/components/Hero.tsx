@@ -5,7 +5,7 @@ import { resume } from "@/data/profile"
 export default function Hero() {
   return (
     <section id="top">
-      <div className="mx-auto grid max-w-page items-center gap-10 px-6 pt-16 pb-14 md:grid-cols-[1fr_auto] md:px-gutter">
+      <div className="mx-auto grid max-w-page items-center gap-10 px-6 pt-16 pb-24 md:grid-cols-[1fr_auto] md:px-gutter">
         <div className="flex flex-col gap-[22px]">
           <p className="font-mono text-lg tracking-[0.1em] text-accent">
             FRONTEND DEVELOPER

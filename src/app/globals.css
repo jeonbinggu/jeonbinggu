@@ -114,7 +114,8 @@
   --radius-shot: 18px;
 
   --container-page: 1180px;
-  --spacing-section: 84px;
+  /* 섹션 사이 간격. 스크롤 등장 효과가 섹션마다 따로 보이도록 넉넉하게 */
+  --spacing-section: 140px;
   --spacing-gutter: 56px;
 }
 
