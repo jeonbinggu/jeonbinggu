@@ -6,7 +6,7 @@ import { contacts } from "@/data/profile";
 export default function Footer() {
   return (
     <footer id="contact" className="bg-surface-footer text-ink">
-      <div className="mx-auto flex max-w-page flex-col gap-[22px] px-6 py-[90px] md:px-gutter">
+      <div className="mx-auto flex max-w-page flex-col gap-[22px] px-6 py-[45px] md:px-gutter">
         <p className="font-mono text-lg tracking-[0.1em] text-accent">CONTACT</p>
 
         <h2 className="max-w-[18ch] text-title leading-[1.2] font-light tracking-display">

@@ -76,7 +76,7 @@ export const finders = {
 export const troubles = [
   {
     no: "01",
-    tag: "Android · release build · #361",
+    tag: "Android · release build",
     title: "release 빌드에서만 죽는 앱, 원인은 R8이 지운 클래스였다",
     blocks: [
       {
@@ -100,7 +100,7 @@ export const troubles = [
   },
   {
     no: "02",
-    tag: "FCM · iOS/Android · #345",
+    tag: "FCM · iOS/Android",
     title: "FCM 푸시를 붙이며 만난 다섯 가지 문제",
     blocks: [
       {
@@ -140,7 +140,7 @@ export const troubles = [
   },
   {
     no: "03",
-    tag: "GitHub Actions · iOS code signing · #312",
+    tag: "GitHub Actions · iOS code signing",
     title: "CI에서 iOS 코드 서명 디버깅 — 에러가 가리킨 곳은 범인이 아니었다",
     blocks: [
       {
@@ -216,7 +216,7 @@ export const troubles = [
   },
   {
     no: "05",
-    tag: "Capacitor bridge · upload · #322",
+    tag: "Capacitor bridge · upload",
     title: "Capacitor 브리지가 감당하지 못한 이미지 업로드",
     blocks: [
       {

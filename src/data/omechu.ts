@@ -76,7 +76,7 @@ export const omechu = {
 export const omechuTroubles = [
   {
     no: "01",
-    tag: "Architecture · FSD · #193 #202 #214 #382",
+    tag: "Architecture · FSD",
     title: "페이지 폴더에 뭉쳐 있던 코드를 9개월에 걸쳐 옮긴 이야기",
     blocks: [
       {
@@ -108,7 +108,7 @@ export const omechuTroubles = [
   },
   {
     no: "02",
-    tag: "TanStack Query · #96 #117 #161",
+    tag: "TanStack Query",
     title: "페이지마다 흩어져 있던 fetch 를 서버 상태 레이어로 모으기",
     blocks: [
       {
@@ -140,7 +140,7 @@ export const omechuTroubles = [
   },
   {
     no: "03",
-    tag: "useReshufflePolicy · #382",
+    tag: "useReshufflePolicy",
     title: "“비로그인은 3번까지”라는 정책을 화면에서 떼어내기",
     blocks: [
       {
