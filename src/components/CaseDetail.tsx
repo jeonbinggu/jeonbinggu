@@ -26,7 +26,8 @@ export default function CaseDetail({
 }: {
   project: CaseProject;
   troubles: Trouble[];
-  next: { href: string; title: string };
+  // 마지막 프로젝트는 넘기지 않는다 — NEXT 가 렌더되지 않는다
+  next?: { href: string; title: string };
 }) {
   const { title, lead, stack, links, facts, shots, overview, scope } =
     project;
@@ -212,17 +213,19 @@ export default function CaseDetail({
             </span>
           </Link>
 
-          <Link
-            href={next.href}
-            className="flex flex-col items-end gap-1.5 transition-opacity hover:opacity-70"
-          >
-            <span className="font-mono text-xs tracking-[0.08em] text-ink-subtle">
-              NEXT
-            </span>
-            <span className="text-2xl font-light tracking-display">
-              {next.title} →
-            </span>
-          </Link>
+          {next && (
+            <Link
+              href={next.href}
+              className="flex flex-col items-end gap-1.5 transition-opacity hover:opacity-70"
+            >
+              <span className="font-mono text-xs tracking-[0.08em] text-ink-subtle">
+                NEXT
+              </span>
+              <span className="text-2xl font-light tracking-display">
+                {next.title} →
+              </span>
+            </Link>
+          )}
         </section>
       </main>
 

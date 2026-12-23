@@ -21,7 +21,6 @@ export default async function OmechuPage() {
         ],
       }}
       troubles={omechuTroubles}
-      next={{ href: "/work/finders", title: "Finders" }}
     />
   );
 }
