@@ -20,10 +20,9 @@ export const omechu = {
     {
       label: "레포지토리",
       href: "https://github.com/Team-Omechu/omechu-v2",
-      primary: true,
     },
     { label: "서비스 보기", href: "https://omechu.log8.kr" },
-  ] as { label: string; href: string; primary?: boolean }[],
+  ],
   facts: [
     { label: "PERIOD", value: "2025.07 — 2026.03" },
     { label: "TEAM", value: "4인 · UMC 8th" },

@@ -11,7 +11,7 @@ export type CaseProject = {
   title: string;
   lead: string;
   stack: string[];
-  links: { label: string; href: string; primary?: boolean }[];
+  links: { label: string; href: string }[];
   facts: { label: string; value: string }[];
   shots: { label: string; src?: string }[];
   overview: string;
@@ -75,17 +75,13 @@ export default function CaseDetail({
             {/* links 가 비어 있으면 통째로 렌더되지 않는다 */}
             {links.length > 0 && (
               <div className="flex shrink-0 flex-col gap-2.5">
-                {links.map(({ label, href, primary }) => (
+                {links.map(({ label, href }) => (
                   <a
                     key={label}
                     href={href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className={
-                      primary
-                        ? "rounded-full bg-ink px-[22px] py-3 text-center text-sm text-surface transition-colors hover:bg-accent border border-transparent dark:border-[var(--pill-border)] dark:bg-white/10 dark:text-ink dark:hover:bg-white/20"
-                        : "hairline-pill rounded-full px-[22px] py-3 text-center text-sm text-ink transition-colors hover:border-accent hover:text-accent"
-                    }
+                    className="hairline-pill rounded-full px-[22px] py-3 text-center text-sm text-ink transition-colors hover:border-accent hover:text-accent"
                   >
                     {label} ↗
                   </a>

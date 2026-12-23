@@ -17,13 +17,12 @@ export const finders = {
     {
       label: "레포지토리",
       href: "https://github.com/Finders-Official/FE",
-      primary: true,
     },
     {
       label: "App Store",
       href: "https://apps.apple.com/us/app/finders/id6775152930",
     },
-  ] as { label: string; href: string; primary?: boolean }[],
+  ],
   facts: [
     { label: "PERIOD", value: "2025.12 — 진행 중" },
     { label: "TEAM", value: "웹 파트 4인" },
