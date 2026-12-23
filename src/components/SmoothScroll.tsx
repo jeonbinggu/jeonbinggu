@@ -132,12 +132,28 @@ export default function SmoothScroll({
     const lenis = lenisRef.current;
     if (!lenis) return;
 
+    // 스크롤 관성이 남은 채 링크를 누르면, 남은 휠 입력이 새 페이지로 넘어와
+    // 목적지(#projects)를 지나 Skills 까지 흘러갔다. 휠이 잠잠해질 때까지 Lenis 를
+    // 멈춰 둔다 — 멈춘 동안 Lenis 는 휠을 preventDefault 하고, scrollTo 는 force 로 통과한다
+    lenis.stop();
+    let quiet = window.setTimeout(() => lenis.start(), 200);
+    const onWheel = () => {
+      window.clearTimeout(quiet);
+      quiet = window.setTimeout(() => lenis.start(), 200);
+    };
+    window.addEventListener("wheel", onWheel, { passive: true });
+
     syncToHash(lenis);
 
     // 위치를 먼저 잡고 다음 프레임에 다시 잰다. 순서가 반대면 refresh 가 저장해 둔
     // 이전 스크롤 위치를 되돌려 놓는다
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
+    return () => {
+      cancelAnimationFrame(id);
+      window.clearTimeout(quiet);
+      window.removeEventListener("wheel", onWheel);
+      lenis.start();
+    };
   }, [pathname]);
 
   // 스크롤 스파이. 지금까지 주소의 해시는 앵커를 클릭할 때만 바뀌어서, 손으로
@@ -171,8 +187,9 @@ export default function SmoothScroll({
         const current = window.location.hash || window.location.pathname;
         if (next !== current) window.history.replaceState(null, "", next);
       },
-      // 헤더(72px) 아래부터 화면 40% 지점까지의 띠
-      { rootMargin: `${HEADER_OFFSET}px 0px -60% 0px` },
+      // 헤더(72px) 아래부터 화면 40% 지점까지의 띠. 위쪽을 2px 더 깎는다 — 섹션이 헤더
+      // 바로 아래에 멈추면 앞 섹션의 아래 끝이 소수점 차이로 띠에 걸려 앞 섹션이 잡혔다
+      { rootMargin: `${HEADER_OFFSET - 2}px 0px -60% 0px` },
     );
 
     sections.forEach((el) => io.observe(el));
