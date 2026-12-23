@@ -8,12 +8,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// globals.css 의 scroll-padding-top 과 같은 값 (sticky 헤더 높이)
+// globals.css 의 scroll-padding-top 과 같은 값 (sticky 헤더 높이).
+// 스파이의 감지 띠에만 쓴다 — Lenis 의 scrollTo 는 scroll-padding-top 을 스스로 빼므로
+// 거기에 이 값을 또 넘기면 섹션이 헤더 아래 144px 에 멈추고, 그 틈에 걸린 이전 섹션이
+// 스파이에 잡혀 주소가 엉뚱한 해시로 바뀐다
 const HEADER_OFFSET = -72;
 
 // 스크롤 스파이가 훑는 랜딩 섹션. 문서에 놓인 순서 그대로여야 한다.
 // 상세 페이지에는 이 중 #top 만 있고 나머지는 없어서 스파이가 그냥 쉰다
-const SPY_IDS = ["top", "about", "work", "skills", "contact"];
+const SPY_IDS = ["top", "about", "projects", "skills", "contact"];
 
 // 현재 URL 의 해시가 가리키는 곳으로 (해시가 없으면 맨 위로) 즉시 이동
 function syncToHash(lenis: Lenis) {
@@ -21,11 +24,7 @@ function syncToHash(lenis: Lenis) {
   const target =
     hash.length > 1 ? document.querySelector<HTMLElement>(hash) : null;
 
-  lenis.scrollTo(target ?? 0, {
-    immediate: true,
-    force: true,
-    offset: target ? HEADER_OFFSET : 0,
-  });
+  lenis.scrollTo(target ?? 0, { immediate: true, force: true });
 }
 
 export default function SmoothScroll({
@@ -44,7 +43,7 @@ export default function SmoothScroll({
     // Lenis 의 anchors 옵션은 쓰지 않는다. 그 구현은 스크롤만 대신 해줄 뿐
     // preventDefault 를 부르지 않아서, 브라우저의 기본 해시 이동이 그대로 함께
     // 일어난다. 그래서 내비게이션을 누를 때마다 히스토리 항목이 하나씩 쌓였고,
-    // 상세 페이지에서 뒤로가기를 하면 #top · #work · #about 을 하나씩 되짚느라
+    // 상세 페이지에서 뒤로가기를 하면 #top · #projects · #about 을 하나씩 되짚느라
     // 페이지를 빠져나가지 못했다. 아래에서 직접 처리한다
     const lenis = new Lenis({ autoRaf: false });
     lenisRef.current = lenis;
@@ -91,7 +90,6 @@ export default function SmoothScroll({
       // 닿지 못한 채 멈춘다. 전에는 브라우저의 기본 해시 점프가 함께 일어나
       // 어떻게든 꽂혔지만 이제 preventDefault 로 그 경로가 없다
       lenis.scrollTo(target, {
-        offset: HEADER_OFFSET,
         duration: 0.8,
         lock: true,
         force: true,

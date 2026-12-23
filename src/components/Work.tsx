@@ -8,7 +8,7 @@ import { publicSrc } from "@/lib/publicSrc";
 export default function Work() {
   return (
     <section
-      id="work"
+      id="projects"
       className="mx-auto max-w-page px-6 pb-section md:px-gutter"
     >
       <ScrollReveal>

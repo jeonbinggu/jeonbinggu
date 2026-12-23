@@ -45,7 +45,7 @@ export default function CaseDetail({
           className="mx-auto flex max-w-page flex-col gap-[22px] px-6 pt-11 pb-[60px] md:px-gutter"
         >
           <nav className="flex items-center gap-2.5 font-mono text-xs tracking-[0.06em] text-ink-subtle">
-            <Link href="/#work" className="text-accent hover:opacity-70">
+            <Link href="/#projects" className="text-accent hover:opacity-70">
               PROJECTS
             </Link>
             <span>/</span>
@@ -224,7 +224,7 @@ export default function CaseDetail({
         {/* 좌우가 같은 형태 — 라벨 위, 큰 글씨 아래 */}
         <section className="mx-auto flex max-w-page flex-wrap items-end justify-between gap-6 px-6 py-10 md:px-gutter">
           <Link
-            href="/#work"
+            href="/#projects"
             className="flex flex-col items-start gap-1.5 transition-opacity hover:opacity-70"
           >
             <span className="font-mono text-xs tracking-[0.08em] text-ink-subtle">

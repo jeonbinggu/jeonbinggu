@@ -66,7 +66,7 @@ export const nomos = {
 export const nomosTroubles = [
   {
     no: "01",
-    tag: "React · 렌더 성능 · #104",
+    tag: "React · 렌더 성능",
     title: "새 줄 하나에 피드 전체가 다시 그려지던 문제",
     blocks: [
       {
@@ -94,7 +94,7 @@ export const nomosTroubles = [
   },
   {
     no: "02",
-    tag: "WebSocket · TanStack Query · #40 · #103",
+    tag: "WebSocket · TanStack Query",
     title: "실시간 연결이 끊겨도 화면이 멈추지 않게 하기",
     blocks: [
       {
