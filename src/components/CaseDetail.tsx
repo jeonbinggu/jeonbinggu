@@ -84,7 +84,7 @@ export default function CaseDetail({
                     rel="noreferrer noopener"
                     className={
                       primary
-                        ? "rounded-full bg-ink px-[22px] py-3 text-center text-sm text-surface transition-colors hover:bg-accent"
+                        ? "rounded-full bg-ink px-[22px] py-3 text-center text-sm text-surface transition-colors hover:bg-accent border border-transparent dark:border-[var(--pill-border)] dark:bg-white/10 dark:text-ink dark:hover:bg-white/20"
                         : "hairline-pill rounded-full px-[22px] py-3 text-center text-sm text-ink transition-colors hover:border-accent hover:text-accent"
                     }
                   >

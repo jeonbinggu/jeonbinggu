@@ -27,6 +27,8 @@
   --accent-wash: oklch(0.62 0.075 262 / 0.06);
   --accent-veil: oklch(0.72 0.075 262 / 0.12);
   --hairline: #ececec;
+  /* 칩·보조 버튼 테두리. hairline 은 배경과 거의 같아 칩 경계가 안 보였다 */
+  --pill-border: rgb(24 24 27 / 0.22);
 
   /* glass 는 색만 뒤집는 게 아니라 border·shadow 구성 자체가 테마마다 다르다 */
   --glass-bg: rgb(255 255 255 / 0.55);
@@ -58,6 +60,7 @@
   --accent-wash: oklch(0.62 0.075 262 / 0.13);
   --accent-veil: oklch(0.72 0.075 262 / 0.16);
   --hairline: #26262a;
+  --pill-border: rgb(255 255 255 / 0.26);
 
   --glass-bg: rgb(255 255 255 / 0.045);
   --glass-border: rgb(255 255 255 / 0.09);
@@ -126,7 +129,7 @@
 /* glass 를 뺀 칩·보조 버튼·토글. 반투명·blur·그림자 없이 선 하나로 경계를 만든다.
    glass 는 "이 페이지에서 가장 중요한 것" — 프로젝트 카드와 지표 카드 — 에만 남긴다 */
 @utility hairline-pill {
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--pill-border);
   background-color: transparent;
 }
 

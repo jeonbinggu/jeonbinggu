@@ -20,7 +20,7 @@ export default function Hero() {
             <a
               href={resume.href}
               download={resume.filename}
-              className="rounded-full bg-ink px-[22px] py-3 text-sm text-surface transition-colors hover:bg-accent"
+              className="rounded-full bg-ink px-[22px] py-3 text-sm text-surface transition-colors hover:bg-accent border border-transparent dark:border-[var(--pill-border)] dark:bg-white/10 dark:text-ink dark:hover:bg-white/20"
             >
               이력서 다운로드
             </a>
