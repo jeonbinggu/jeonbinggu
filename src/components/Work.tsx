@@ -14,7 +14,7 @@ export default async function Work() {
       className="mx-auto max-w-page px-6 pb-section md:px-gutter"
     >
       <ScrollReveal>
-        <SectionHead kicker="SELECTED WORK">프로젝트</SectionHead>
+        <SectionHead>SELECTED WORK</SectionHead>
       </ScrollReveal>
 
       <div className="mt-6 flex flex-col gap-4">

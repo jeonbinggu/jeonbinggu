@@ -1,23 +1,23 @@
 import { contacts } from "@/data/profile";
 
 // CONTACT 섹션을 푸터에 합쳤다. 헤더의 #contact 와 스크롤 스파이가 이 푸터를 가리킨다.
-// 링크(이메일·이력서·GitHub·LinkedIn)는 여기 한 번만 나온다.
+// 링크(이메일·이력서·GitHub)는 여기 한 번만 나온다.
 // 구분선은 hairline 이 푸터 배경에 묻혀서 ink 알파로 잡는다 (양 테마 모두 보임)
 export default function Footer() {
   return (
     <footer id="contact" className="bg-surface-footer text-ink">
       <div className="mx-auto flex max-w-page flex-col gap-[22px] px-6 py-[90px] md:px-gutter">
-        <p className="font-mono text-xs tracking-[0.1em] text-accent">CONTACT</p>
+        <p className="font-mono text-lg tracking-[0.1em] text-accent">CONTACT</p>
 
         <h2 className="max-w-[18ch] text-title leading-[1.2] font-light tracking-display">
           함께 만들 제품이 있다면.
         </h2>
 
-        <ul className="mt-2 flex flex-col">
+        <ul className="mt-2 grid gap-x-8 gap-y-5 md:grid-cols-3">
           {contacts.map(({ label, text, href, download }) => (
             <li
               key={label}
-              className="grid gap-1 border-t border-ink/10 py-3.5 sm:grid-cols-[140px_1fr] sm:gap-6"
+              className="flex flex-col gap-1.5 border-t border-ink/10 pt-4"
             >
               <span className="text-sm text-ink-muted">{label}</span>
               <a

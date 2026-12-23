@@ -3,7 +3,6 @@
 // 숫자는 여기 적지 않는다. 커밋 수는 전부 src/lib/github.ts 에서 온다
 
 export const githubUrl = "https://github.com/jeonbinggu";
-export const linkedinUrl = "https://www.linkedin.com/in/jeonbinggu";
 export const email = "tinyjbk123@gmail.com";
 
 // Hero 와 연락처가 같은 파일을 가리킨다. PDF 는 public/resume.pdf 에 둔다
@@ -24,8 +23,8 @@ export const skills = [
     group: "프론트엔드",
     items: ["React", "TypeScript", "TanStack Query", "Zustand", "Axios"],
   },
-  { group: "앱", items: ["Capacitor", "Xcode", "Gradle", "Firebase"] },
-  { group: "테스트·배포", items: ["Vitest", "Sentry", "GitHub Actions"] },
+  { group: "앱", items: ["Capacitor", "Gradle", "Firebase"] },
+  { group: "테스트·배포", items: ["Vitest", "GitHub Actions"] },
 ];
 
 // result 에 커밋 수는 없다 — Work 가 GitHub API 값으로 앞에 붙인다
@@ -55,5 +54,4 @@ export const contacts = [
   { label: "이메일", text: email, href: `mailto:${email}` },
   { label: "이력서", text: "PDF 다운로드", href: resume.href, download: resume.filename },
   { label: "GitHub", text: "github.com/jeonbinggu", href: githubUrl },
-  { label: "LinkedIn", text: "linkedin.com/in/jeonbinggu", href: linkedinUrl },
 ];

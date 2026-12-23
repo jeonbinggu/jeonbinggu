@@ -7,7 +7,7 @@ export default function Hero() {
     <section id="top">
       <div className="mx-auto grid max-w-page items-center gap-10 px-6 pt-16 pb-14 md:grid-cols-[1fr_auto] md:px-gutter">
         <div className="flex flex-col gap-[22px]">
-          <p className="font-mono text-xs tracking-[0.1em] text-accent">
+          <p className="font-mono text-lg tracking-[0.1em] text-accent">
             FRONTEND DEVELOPER
           </p>
 

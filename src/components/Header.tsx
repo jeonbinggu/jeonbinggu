@@ -3,8 +3,8 @@ import ThemeToggle from "./ThemeToggle";
 import { githubUrl } from "@/data/profile";
 
 const navLinks = [
-  { hash: "#work", label: "프로젝트" },
   { hash: "#about", label: "소개" },
+  { hash: "#work", label: "프로젝트" },
   { hash: "#contact", label: "연락처" },
 ];
 
@@ -42,7 +42,6 @@ export default function Header({ home = false }: { home?: boolean }) {
           hash="#top"
           className="flex min-h-10 items-center gap-2.5 text-sm whitespace-nowrap text-ink"
         >
-          <span className="size-[9px] shrink-0 rounded-full bg-accent" />
           <span className="font-medium">전병국</span>
           {/* 390px 에서는 이름 · GitHub · 토글만 남긴다. 부제까지 두면 두 줄로 꺾인다 */}
           <span className="hidden font-mono text-ink-subtle md:inline">

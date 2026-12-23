@@ -13,7 +13,7 @@ const HEADER_OFFSET = -72;
 
 // 스크롤 스파이가 훑는 랜딩 섹션. 문서에 놓인 순서 그대로여야 한다.
 // 상세 페이지에는 이 중 #top 만 있고 나머지는 없어서 스파이가 그냥 쉰다
-const SPY_IDS = ["top", "work", "about", "contact"];
+const SPY_IDS = ["top", "about", "work", "contact"];
 
 // 현재 URL 의 해시가 가리키는 곳으로 (해시가 없으면 맨 위로) 즉시 이동
 function syncToHash(lenis: Lenis) {
