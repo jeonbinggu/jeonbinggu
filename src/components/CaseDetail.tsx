@@ -15,7 +15,7 @@ export type CaseProject = {
   links: { label: string; href: string }[];
   facts: { label: string; value: string }[];
   shots: { label: string; src?: string }[];
-  // 데스크톱 화면은 가로형(16:10) — 첫 장 전체 폭, 나머지 두 장 나란히. 기본은 세로형(9:16) 3열
+  // 데스크톱 화면은 가로형(21:10, 받은 캡처가 약 2.1:1) — 첫 장 전체 폭, 나머지 두 장 나란히. 기본은 세로형(9:16) 3열
   wideShots?: boolean;
   overview: string;
   scope: { no: string; title: string; desc: string }[];
@@ -123,7 +123,7 @@ export default function CaseDetail({
               <div
                 key={label}
                 className={`shot relative flex items-end overflow-hidden rounded-case border p-3.5 ${
-                  wideShots ? "aspect-[16/10]" : "aspect-[9/16]"
+                  wideShots ? "aspect-[21/10]" : "aspect-[9/16]"
                 } ${wide ? "col-span-2" : ""}`}
               >
                 {src && (

@@ -31,9 +31,9 @@ export const nomos = {
   // 데스크톱 웹이라 가로형 — 첫 장은 전체 폭, 나머지 두 장은 아래에 나란히
   wideShots: true,
   shots: [
-    { label: "대시보드", src: "/work/nomos/dashboard.webp" },
-    { label: "역할 룸의 질문 카드", src: "/work/nomos/room.webp" },
-    { label: "팀별 질문 라우팅 규칙 설정", src: "/work/nomos/routing.webp" },
+    { label: "대시보드", src: "/work/nomos/dashboard.png" },
+    { label: "역할 룸의 질문 카드", src: "/work/nomos/room.png" },
+    { label: "팀별 질문 라우팅 규칙 설정", src: "/work/nomos/routing.png" },
   ],
   overview:
     "에이전트가 개발 중에 던지는 질문은 정작 답할 사람이 아닌, 에이전트를 실행한 사람에게 갑니다. NOMOS는 질문을 PM·프론트엔드·백엔드 담당자에게 바로 전달하고, 답을 에이전트에게 돌려줍니다. 구현에는 Claude Code를 함께 사용했습니다.",
