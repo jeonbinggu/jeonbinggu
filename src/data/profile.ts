@@ -37,6 +37,13 @@ export const cases = [
     href: "/work/finders",
   },
   {
+    kicker: "Web App · 2026.09 — 2026.12",
+    title: "NOMOS",
+    desc: "AI 코딩 에이전트의 질문을 담당자에게 보내고, 진행 상황을 팀이 함께 보는 협업 도구. 대시보드와 역할별 룸, 실시간 갱신을 담당했습니다.",
+    shotSrc: "/work/nomos/landing.webp",
+    href: "/work/nomos",
+  },
+  {
     kicker: "Web App · 2025.07 — 2026.03",
     title: "오메추",
     desc: "무엇을 먹을지 정해주는 메뉴 추천 서비스. 메인·온보딩·추천 결과와 위치 기반 맛집 화면을 담당했습니다.",

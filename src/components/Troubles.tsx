@@ -7,6 +7,8 @@ export type Trouble = {
   tag: string;
   title: string;
   blocks: { label: string; body: string }[];
+  // 측정 결과 표. note(측정 조건)는 표와 한 몸이라 생략할 수 없게 필수로 둔다
+  result?: { head: string[]; rows: string[][]; note: string };
   code: string | null;
 };
 
@@ -38,7 +40,7 @@ export default function Troubles({ items }: { items: Trouble[] }) {
       </div>
 
       <div className="flex flex-col gap-3">
-        {items.map(({ no, tag, title, blocks, code }, i) => {
+        {items.map(({ no, tag, title, blocks, result, code }, i) => {
           const isOpen = open.includes(i);
           const panelId = `${baseId}-${i}`;
 
@@ -90,6 +92,54 @@ export default function Troubles({ items }: { items: Trouble[] }) {
                       </p>
                     </div>
                   ))}
+
+                  {result && (
+                    <div className="grid gap-2 pt-5 md:grid-cols-[84px_1fr] md:gap-5">
+                      <p className="text-xs font-medium text-accent md:pt-1">
+                        결과
+                      </p>
+                      <div className="flex min-w-0 flex-col gap-2.5">
+                        {/* 좁은 화면에서는 표만 가로로 스크롤된다 — 페이지는 넘치지 않는다 */}
+                        <div className="max-w-full overflow-x-auto">
+                          <table className="w-full min-w-[340px] text-sm">
+                            <thead>
+                              <tr className="border-b border-ink/10 text-ink-subtle">
+                                {result.head.map((h, c) => (
+                                  <th
+                                    key={h}
+                                    scope="col"
+                                    className={`py-2 font-medium ${c === 0 ? "pr-4 text-left" : "px-3 text-right"}`}
+                                  >
+                                    {h}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {result.rows.map(([name, ...vals]) => (
+                                <tr key={name} className="border-b border-ink/[0.06]">
+                                  <th scope="row" className="py-2.5 pr-4 text-left font-normal text-ink-muted">
+                                    {name}
+                                  </th>
+                                  {vals.map((v, c) => (
+                                    <td
+                                      key={c}
+                                      className="px-3 py-2.5 text-right font-mono tabular-nums"
+                                    >
+                                      {v}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                        <p className="max-w-[62ch] text-xs leading-[1.7] text-ink-subtle text-pretty">
+                          {result.note}
+                        </p>
+                      </div>
+                    </div>
+                  )}
 
                   {code && (
                     <pre className="max-w-full overflow-x-auto rounded-shot bg-ink/[0.045] p-5 font-mono text-xs leading-[1.7] text-ink">

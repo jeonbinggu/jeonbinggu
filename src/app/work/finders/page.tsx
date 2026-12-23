@@ -22,7 +22,7 @@ export default async function FindersPage() {
         ],
       }}
       troubles={troubles}
-      next={{ href: "/work/omechu", title: "오메추" }}
+      next={{ href: "/work/nomos", title: "NOMOS" }}
     />
   );
 }

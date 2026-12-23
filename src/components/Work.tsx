@@ -3,6 +3,7 @@ import Link from "next/link";
 import ScrollReveal from "./ScrollReveal";
 import SectionHead from "./SectionHead";
 import { cases } from "@/data/profile";
+import { publicSrc } from "@/lib/publicSrc";
 
 export default function Work() {
   return (
@@ -38,14 +39,21 @@ export default function Work() {
 
               {/* 랜딩 캡처를 카드에 채운다 — 비율이 남으면 상단 기준으로 잘린다 */}
               {/* 카드 안의 카드가 되지 않도록 glass 없이 테두리만 */}
-              <div className="shot relative aspect-[16/10] overflow-hidden rounded-shot border">
-                <Image
-                  src={shotSrc}
-                  alt={`${title} 랜딩 화면`}
-                  fill
-                  sizes="(min-width: 768px) 55vw, 90vw"
-                  className="object-cover object-top"
-                />
+              {/* 이미지를 아직 넣지 않았으면 라벨만 있는 자리표시자 */}
+              <div className="shot relative flex aspect-[16/10] items-end overflow-hidden rounded-shot border p-3.5">
+                {publicSrc(shotSrc) ? (
+                  <Image
+                    src={shotSrc}
+                    alt={`${title} 랜딩 화면`}
+                    fill
+                    sizes="(min-width: 768px) 55vw, 90vw"
+                    className="object-cover object-top"
+                  />
+                ) : (
+                  <span className="font-mono text-xs text-ink-subtle">
+                    {title}
+                  </span>
+                )}
               </div>
             </article>
           </ScrollReveal>
