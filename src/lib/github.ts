@@ -11,12 +11,15 @@ const REVALIDATE = 60 * 60 * 12;
 
 export const FINDERS_REPO = "Finders-Official/FE";
 export const OMECHU_REPO = "Team-Omechu/Omechu-web";
+export const NOMOS_REPO = "Capstone-NOMOS/frontend";
 const LOGIN = "jeonbinggu";
 
 // API 가 죽어도 페이지는 떠야 한다. 2026.09.07 실측치를 폴백으로 둔다
 const FALLBACK = {
   findersCommits: { mine: 540, total: 1722 },
   omechuCommits: { mine: 365, total: 3024 },
+  // 2026.12.23 실측치
+  nomosCommits: { mine: 138, total: 153 },
 };
 
 async function ghFetch<T>(path: string): Promise<T | null> {
@@ -56,12 +59,13 @@ async function repoCommits(repo: string, fallback: { mine: number; total: number
 export type GithubData = Awaited<ReturnType<typeof getGithubData>>;
 
 export async function getGithubData() {
-  const [findersCommits, omechuCommits] = await Promise.all([
+  const [findersCommits, omechuCommits, nomosCommits] = await Promise.all([
     repoCommits(FINDERS_REPO, FALLBACK.findersCommits),
     repoCommits(OMECHU_REPO, FALLBACK.omechuCommits),
+    repoCommits(NOMOS_REPO, FALLBACK.nomosCommits),
   ]);
 
-  return { findersCommits, omechuCommits };
+  return { findersCommits, omechuCommits, nomosCommits };
 }
 
 const nf = new Intl.NumberFormat("ko-KR");

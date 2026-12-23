@@ -5,8 +5,9 @@ import Header from "./Header";
 import ScrollReveal from "./ScrollReveal";
 import { LabelRow } from "./SectionHead";
 import Troubles, { type Trouble } from "./Troubles";
+import { publicSrc } from "@/lib/publicSrc";
 
-// 상세 페이지 두 곳(Finders · 오메추)이 데이터만 바꿔 쓰는 본문
+// 상세 페이지 세 곳(Finders · NOMOS · 오메추)이 데이터만 바꿔 쓰는 본문
 export type CaseProject = {
   title: string;
   lead: string;
@@ -14,6 +15,8 @@ export type CaseProject = {
   links: { label: string; href: string }[];
   facts: { label: string; value: string }[];
   shots: { label: string; src?: string }[];
+  // 데스크톱 화면은 가로형(21:10, 받은 캡처가 약 2.1:1) — 첫 장 전체 폭, 나머지 두 장 나란히. 기본은 세로형(9:16) 3열
+  wideShots?: boolean;
   overview: string;
   scope: { no: string; title: string; desc: string }[];
   takeaways: { no: string; body: string }[];
@@ -29,7 +32,7 @@ export default function CaseDetail({
   // 마지막 프로젝트는 넘기지 않는다 — NEXT 가 렌더되지 않는다
   next?: { href: string; title: string };
 }) {
-  const { title, lead, stack, links, facts, shots, overview, scope } =
+  const { title, lead, stack, links, facts, shots, wideShots, overview, scope, takeaways } =
     project;
 
   return (
@@ -42,7 +45,7 @@ export default function CaseDetail({
           className="mx-auto flex max-w-page flex-col gap-[22px] px-6 pt-11 pb-[60px] md:px-gutter"
         >
           <nav className="flex items-center gap-2.5 font-mono text-xs tracking-[0.06em] text-ink-subtle">
-            <Link href="/#work" className="text-accent hover:opacity-70">
+            <Link href="/#projects" className="text-accent hover:opacity-70">
               PROJECTS
             </Link>
             <span>/</span>
@@ -107,33 +110,50 @@ export default function CaseDetail({
         </section>
 
         {/* 스크린샷 3컷. src 가 없는 프로젝트는 라벨만 있는 자리표시자로 남는다 */}
-        <section className="mx-auto grid max-w-page grid-cols-3 gap-3.5 px-6 pb-section md:px-gutter">
-          {shots.map(({ label, src }) => (
-            <div
-              key={label}
-              className="shot relative flex aspect-[9/16] items-end overflow-hidden rounded-case border p-3.5"
-            >
-              {src && (
-                <Image
-                  src={src}
-                  alt={`${title} ${label}`}
-                  fill
-                  sizes="(min-width: 768px) 33vw, 30vw"
-                  className="object-cover object-top"
-                />
-              )}
-              {/* 이미지 위에 얹히면 대비가 죽는다 — src 가 있을 때만 스크림을 깐다 */}
-              <span
-                className={`relative font-mono text-xs ${
-                  src
-                    ? "rounded-full bg-black/45 px-2.5 py-1 text-white backdrop-blur-sm"
-                    : "text-ink-subtle"
-                }`}
+        <section
+          className={`mx-auto grid max-w-page gap-3.5 px-6 pb-section md:px-gutter ${
+            wideShots ? "grid-cols-2" : "grid-cols-3"
+          }`}
+        >
+          {shots.map(({ label, src: rawSrc }, i) => {
+            // 파일이 아직 없으면 자리표시자로 남는다
+            const src = publicSrc(rawSrc);
+            const wide = wideShots && i === 0;
+            return (
+              <div
+                key={label}
+                className={`shot relative flex items-end overflow-hidden rounded-case border p-3.5 ${
+                  wideShots ? "aspect-[21/10]" : "aspect-[9/16]"
+                } ${wide ? "col-span-2" : ""}`}
               >
-                {label}
-              </span>
-            </div>
-          ))}
+                {src && (
+                  <Image
+                    src={src}
+                    alt={`${title} ${label}`}
+                    fill
+                    sizes={
+                      wide
+                        ? "(min-width: 1180px) 1068px, 100vw"
+                        : wideShots
+                          ? "(min-width: 768px) 50vw, 45vw"
+                          : "(min-width: 768px) 33vw, 30vw"
+                    }
+                    className="object-cover object-top"
+                  />
+                )}
+                {/* 이미지 위에 얹히면 대비가 죽는다 — src 가 있을 때만 스크림을 깐다 */}
+                <span
+                  className={`relative font-mono text-xs ${
+                    src
+                      ? "rounded-full bg-black/45 px-2.5 py-1 text-white backdrop-blur-sm"
+                      : "text-ink-subtle"
+                  }`}
+                >
+                  {label}
+                </span>
+              </div>
+            );
+          })}
         </section>
 
         <section className="mx-auto max-w-page px-6 pb-section md:px-gutter">
@@ -176,33 +196,35 @@ export default function CaseDetail({
           <Troubles items={troubles} />
         </section>
 
-        {/* 다른 섹션과 같은 배경 — 따로 깔던 wash 를 뺐다 */}
-        <section className="mx-auto max-w-page px-6 pb-section md:px-gutter">
-          <ScrollReveal>
-            <LabelRow label="TAKEAWAYS">
-              <ul className="flex flex-col gap-[18px]">
-                {project.takeaways.map(({ no: n, body }) => (
-                  <li
-                    key={n}
-                    className="grid gap-3 border-b border-accent/30 pb-[18px] md:grid-cols-[28px_1fr] md:gap-[18px]"
-                  >
-                    <span className="font-mono text-sm text-accent">
-                      {n}
-                    </span>
-                    <p className="max-w-[58ch] text-lg leading-[1.68] font-light tracking-[-0.01em] text-pretty">
-                      {body}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </LabelRow>
-          </ScrollReveal>
-        </section>
+        {/* 다른 섹션과 같은 배경 — 따로 깔던 wash 를 뺐다. 항목이 없으면 섹션째 렌더하지 않는다 */}
+        {takeaways.length > 0 && (
+          <section className="mx-auto max-w-page px-6 pb-section md:px-gutter">
+            <ScrollReveal>
+              <LabelRow label="TAKEAWAYS">
+                <ul className="flex flex-col gap-[18px]">
+                  {takeaways.map(({ no: n, body }) => (
+                    <li
+                      key={n}
+                      className="grid gap-3 border-b border-accent/30 pb-[18px] md:grid-cols-[28px_1fr] md:gap-[18px]"
+                    >
+                      <span className="font-mono text-sm text-accent">
+                        {n}
+                      </span>
+                      <p className="max-w-[58ch] text-lg leading-[1.68] font-light tracking-[-0.01em] text-pretty">
+                        {body}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </LabelRow>
+            </ScrollReveal>
+          </section>
+        )}
 
         {/* 좌우가 같은 형태 — 라벨 위, 큰 글씨 아래 */}
         <section className="mx-auto flex max-w-page flex-wrap items-end justify-between gap-6 px-6 py-10 md:px-gutter">
           <Link
-            href="/#work"
+            href="/#projects"
             className="flex flex-col items-start gap-1.5 transition-opacity hover:opacity-70"
           >
             <span className="font-mono text-xs tracking-[0.08em] text-ink-subtle">

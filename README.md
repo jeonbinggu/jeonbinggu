@@ -9,7 +9,7 @@ AI 에이전트 협업 도구의 실시간 화면에서 렌더 병목을 찾아 
 
 </div>
 
----
+
 
 ## Stack
 
@@ -50,7 +50,7 @@ AI 에이전트 협업 도구의 실시간 화면에서 렌더 병목을 찾아 
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
----
+
 
 ## Projects
 
@@ -59,7 +59,7 @@ AI 에이전트 협업 도구의 실시간 화면에서 렌더 병목을 찾아 
 - [**Finders**](https://github.com/Finders-Official/FE): 웹, Google Play, App Store에 출시한 필름 현상소 예약·커뮤니티 앱
 - [**오메추**](https://github.com/Team-Omechu/omechu-v2): 상황과 위치에 맞춰 메뉴와 맛집을 추천하는 서비스
 
----
+
 
 ## Activities
 
@@ -68,7 +68,7 @@ AI 에이전트 협업 도구의 실시간 화면에서 렌더 병목을 찾아 
 - **UMC 9기 Web 파트장** · 데모데이 최우수상(2위), Finders
 - **UMC 8기 Web 파트 수료** · 데모데이 장려상, 오메추
 
----
+
 
 
 <div align="center">
